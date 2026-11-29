@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://omihikaru.github.io/MarkdoEditorPages/sitemap.xml
