@@ -1,0 +1,6 @@
+# Markdo Editor landing page
+# TODO(deploy): replace https://example.com with the production origin before going live.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

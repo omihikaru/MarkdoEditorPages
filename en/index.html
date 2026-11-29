@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TODO(deploy): replace every https://example.com with the production origin (canonical, hreflang, Open Graph, Twitter, JSON-LD, robots.txt, sitemap.xml). -->
+<title>Markdo Editor — Lightweight Local Markdown Editor for Windows | 1-Day Free Trial</title>
+<meta name="description" content="Markdo Editor is a local Markdown viewer and editor for Windows with live preview, split editing, tabs, favorites, and HTML/PDF/DOCX/PPTX export. Your documents never leave your PC. 1-day free trial.">
+<link rel="canonical" href="https://example.com/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://example.com/">
+<link rel="alternate" hreflang="en" href="https://example.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://example.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0e2c3e">
+<link rel="icon" type="image/png" sizes="300x300" href="../assets/appicon-300.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markdo Editor">
+<meta property="og:title" content="Markdo Editor — Local Markdown Editor for Windows">
+<meta property="og:description" content="Live preview, split editing, tabs, favorites, and HTML/PDF/DOCX/PPTX export. Fully local, no uploads.">
+<meta property="og:url" content="https://example.com/en/">
+<meta property="og:image" content="https://example.com/assets/screenshots/markdo-en-preview.png">
+<meta property="og:image:width" content="2142">
+<meta property="og:image:height" content="1341">
+<meta property="og:image:alt" content="Markdo Editor preview view: file tree and tabs on the left, rendered Markdown document on the right">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markdo Editor — Local Markdown Editor for Windows">
+<meta name="twitter:description" content="Live preview, split editing, tabs, favorites, and HTML/PDF/DOCX/PPTX export. Fully local.">
+<meta name="twitter:image" content="https://example.com/assets/screenshots/markdo-en-preview.png">
+<meta name="twitter:image:alt" content="Markdo Editor preview interface screenshot">
+
+<style>
+:root{
+  --bg:#f6f8fa;
+  --surface:#ffffff;
+  --text:#10222d;
+  --muted:#52646f;
+  --brand:#0e2c3e;
+  --brand-soft:#e8f1f5;
+  --accent:#2f9fe0;
+  --border:#dde6eb;
+  --shadow:0 12px 32px rgba(14,44,62,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:#0b6a97;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:#084b6b}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:100;
+}
+.skip:focus{left:0;color:#fff}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+.site-header{
+  background:rgba(255,255,255,.92);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:saturate(1.2) blur(8px);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--text);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand span{font-size:1.05rem}
+.nav{margin-left:auto;display:flex;align-items:center;gap:1.1rem;font-size:.92rem}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--brand)}
+.lang-link{border:1px solid var(--border);border-radius:999px;padding:.18rem .7rem}
+.hero{padding:3.4rem 0 2.6rem}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:2.6rem;align-items:center}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:#0b5d7c;
+  font-size:.78rem;font-weight:600;letter-spacing:.04em;
+  padding:.25rem .7rem;border-radius:999px;margin:0 0 1rem
+}
+h1{font-size:clamp(1.85rem,3.4vw,2.7rem);line-height:1.25;margin:0 0 .9rem;letter-spacing:-.01em}
+.lede{font-size:1.06rem;color:var(--muted);margin:0 0 1.4rem;max-width:36em}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:.9rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.25rem;border-radius:10px;
+  font-weight:600;text-decoration:none;border:1px solid transparent;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#123c52;color:#fff}
+.btn-secondary{background:#fff;color:var(--brand);border-color:var(--border)}
+.btn-secondary:hover{border-color:#b9cbd5;color:var(--brand)}
+.price-note{font-size:.92rem;color:var(--muted);margin:0}
+.price-note strong{color:var(--text)}
+.hero-media{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.55rem;box-shadow:var(--shadow);
+}
+.hero-media img{border-radius:10px}
+section{padding:3rem 0}
+.section-head{max-width:46rem;margin-bottom:1.8rem}
+h2{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.35;margin:0 0 .5rem}
+.section-head p{margin:0;color:var(--muted)}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.15rem 1.2rem;
+}
+.card h3{font-size:1.02rem;margin:0 0 .35rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+figure img{width:100%}
+figcaption{padding:.7rem .9rem;font-size:.88rem;color:var(--muted)}
+.privacy{
+  background:var(--brand);color:#eaf3f7;border-radius:var(--radius);
+  padding:2rem;display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+}
+.privacy h2{color:#fff;margin:0 0 .6rem}
+.privacy p{margin:0;color:#c9dde7}
+.privacy ul{margin:0;padding-left:1.1rem;color:#dcebf3;font-size:.95rem}
+.privacy a{color:#9fd6f2}
+.faq-list{display:grid;gap:.9rem;max-width:56rem}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.05rem 1.2rem}
+.faq-item h3{font-size:1rem;margin:0 0 .35rem}
+.faq-item p{margin:0;color:var(--muted)}
+.download{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;text-align:center;
+}
+.download p{color:var(--muted);margin:.4rem auto 1.2rem;max-width:40rem}
+.download .cta-row{justify-content:center}
+.os-note{font-size:.88rem;color:var(--muted)}
+.site-footer{border-top:1px solid var(--border);padding:2rem 0 2.4rem;font-size:.9rem;color:var(--muted)}
+.footer-inner{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+.footer-inner a{color:var(--muted)}
+.footer-inner .spacer{margin-left:auto}
+@media (max-width:900px){
+  .hero-grid,.privacy{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr 1fr}
+  .hero-media{order:-1}
+}
+@media (max-width:640px){
+  .nav{display:none}
+  .feature-grid,.shots{grid-template-columns:1fr}
+  .hero{padding-top:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://example.com/en/#app",
+  "name": "Markdo Editor",
+  "alternateName": ["Markdo 编辑器", "Markdo"],
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Markdown editor",
+  "operatingSystem": "Windows 10 (build 19041 or later), Windows 11",
+  "softwareVersion": "0.8.1.0",
+  "inLanguage": ["en-US", "zh-CN"],
+  "url": "https://example.com/en/",
+  "downloadUrl": "https://apps.microsoft.com/detail/9N5DZ10L9ZKK",
+  "installUrl": "https://apps.microsoft.com/detail/9N5DZ10L9ZKK",
+  "screenshot": [
+    "https://example.com/assets/screenshots/markdo-en-preview.png",
+    "https://example.com/assets/screenshots/markdo-en-split.png",
+    "https://example.com/assets/screenshots/markdo-en-settings.png"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "7.00",
+    "priceCurrency": "CNY",
+    "availability": "https://schema.org/InStock",
+    "url": "https://apps.microsoft.com/detail/9N5DZ10L9ZKK",
+    "description": "Includes a 1-day free trial. After the trial the price is ¥7.00 (CNY); the price shown on Microsoft Store applies and may vary by market."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OMIHIKARU",
+    "email": "omihikaru@hotmail.com"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which Windows versions does Markdo Editor support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows 10 version 2004 (build 19041) or later, and Windows 11, on x64 processors. On Windows 10, the installer prompts if the Microsoft Edge WebView2 Runtime is missing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free? Is there a trial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Microsoft Store version includes a 1-day free trial. After the trial, the price is ¥7.00 (CNY). The price and trial status shown on the Microsoft Store page apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my documents uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Documents are read, rendered, and saved locally. The app has no telemetry, ads, or accounts, and never uploads file contents. Only when you click an http/https link in a document is it handed to your system browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which export formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can export to HTML, PDF, Word (DOCX), and PowerPoint (PPTX), saved to a location you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Editing, previewing, and exporting work offline. The Microsoft Store edition needs a connection for license checks and purchases; an acquired license keeps working during the offline grace period."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <img src="../assets/appicon-300.png" width="36" height="36" alt="Markdo Editor app icon">
+      <span>Markdo Editor</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+      <a class="lang-link" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Windows 10 / 11 · Local-first</p>
+        <h1 id="hero-title">Markdo Editor — a lightweight, focused Markdown editor for Windows</h1>
+        <p class="lede">A local Markdown viewer and editor that opens instantly. Live preview, split editing, tabs and favorites, plus one-click export to HTML, PDF, Word, and PowerPoint. Your documents stay on your PC.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="ms-windows-store://pdp/?productid=9N5DZ10L9ZKK">Get it from Microsoft Store</a>
+          <a class="btn btn-secondary" href="https://apps.microsoft.com/detail/9N5DZ10L9ZKK" rel="noopener">View on the web Store</a>
+        </div>
+        <p class="price-note"><strong>1-day free trial</strong>, then ¥7.00. Price and trial are shown by Microsoft Store and may vary by market.</p>
+      </div>
+      <div class="hero-media">
+        <img src="../assets/screenshots/markdo-en-preview.png" width="2142" height="1341" fetchpriority="high"
+             alt="Markdo Editor preview view: file tree and tabs on the left, rendered Markdown document with headings, a table, and task lists on the right">
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">Features you can use today</h2>
+        <p>Everything below ships in the current version; no roadmap or unreleased features are listed.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Live Markdown preview</h3>
+          <p>GFM tables, task lists, syntax highlighting, and quotes, adapting to light and dark themes.</p>
+        </article>
+        <article class="card">
+          <h3>Preview, edit, and split views</h3>
+          <p>Switch views instantly; the editor shows line numbers, word count, and save state, with side-by-side editing.</p>
+        </article>
+        <article class="card">
+          <h3>Tabs, recent files, favorites</h3>
+          <p>Keep several documents open, pin the ones you use often, and filter favorites.</p>
+        </article>
+        <article class="card">
+          <h3>Local folder browsing</h3>
+          <p>Browse local folders in the sidebar and open .md or .markdown files quickly.</p>
+        </article>
+        <article class="card">
+          <h3>Reliable local I/O</h3>
+          <p>Detects UTF-8, UTF-8 BOM, UTF-16, and GB18030, preserving the original encoding and line endings on save.</p>
+        </article>
+        <article class="card">
+          <h3>Four export formats</h3>
+          <p>Export HTML, PDF, Word (DOCX), and PowerPoint (PPTX) to a location you choose.</p>
+        </article>
+        <article class="card">
+          <h3>Bilingual and themed</h3>
+          <p>Switch between English and 简体中文 instantly; light, dark, or system theme.</p>
+        </article>
+        <article class="card">
+          <h3>File Explorer integration</h3>
+          <p>On Windows 11, right-click a .md file to preview or edit with Markdo; on Windows 10, use "Open with".</p>
+        </article>
+        <article class="card">
+          <h3>Keyboard and accessibility</h3>
+          <p>Shortcuts for common actions; localized control names, keyboard navigation, and screen reader support.</p>
+        </article>
+        <article class="card">
+          <h3>Single-instance activation</h3>
+          <p>Opening another file reuses the running window instead of starting a second process.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <p>Preview, split editing, and settings, captured from the running app.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="../assets/screenshots/markdo-en-preview.png" width="2142" height="1341" loading="lazy"
+               alt="Markdo Editor preview mode: folder tree and tabs on the left, Markdown document with tables and task lists on the right">
+          <figcaption>Preview mode: file tree, tabs, and rendered document</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/screenshots/markdo-en-split.png" width="2142" height="1341" loading="lazy"
+               alt="Markdo Editor split mode: Markdown source in the left pane with a synchronized preview on the right">
+          <figcaption>Split mode: edit on the left, live preview on the right</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/screenshots/markdo-en-settings.png" width="2142" height="1341" loading="lazy"
+               alt="Markdo Editor settings dialog with language, theme, and license options">
+          <figcaption>Settings: language, theme, and license information</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="privacy">
+        <div>
+          <h2 id="privacy-title">Privacy promise: your documents stay on your PC</h2>
+          <p>Markdo Editor collects no telemetry, requires no sign-in, shows no ads, and never uploads document contents. Opening, editing, previewing, and exporting all happen locally.</p>
+          <p style="margin-top:.7rem"><a href="https://markdoeditorprivacy.gicp.fun/" rel="noopener">Read the full privacy policy</a></p>
+        </div>
+        <ul>
+          <li>No account, telemetry, or ads</li>
+          <li>Preview loads only local resources from the document's folder</li>
+          <li>External links open in your browser only when you click them</li>
+          <li>Only the Store edition queries Microsoft Store for licensing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p>Quick answers about system requirements, pricing, privacy, and export.</p>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Which Windows versions does Markdo Editor support?</h3>
+          <p>Windows 10 version 2004 (build 19041) or later, and Windows 11, on x64 processors. On Windows 10, the installer prompts if the Microsoft Edge WebView2 Runtime is missing.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is it free? Is there a trial?</h3>
+          <p>The Microsoft Store version includes a 1-day free trial. After the trial, the price is ¥7.00 (CNY). The price and trial status shown on the Microsoft Store page apply.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Are my documents uploaded anywhere?</h3>
+          <p>No. Documents are read, rendered, and saved locally. The app has no telemetry, ads, or accounts, and never uploads file contents. Only when you click an http/https link in a document is it handed to your system browser.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Which export formats are supported?</h3>
+          <p>You can export to HTML, PDF, Word (DOCX), and PowerPoint (PPTX), saved to a location you choose.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I use it offline?</h3>
+          <p>Editing, previewing, and exporting work offline. The Microsoft Store edition needs a connection for license checks and purchases; an acquired license keeps working during the offline grace period.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="download">
+        <h2 id="download-title">Download Markdo Editor</h2>
+        <p>Install from Microsoft Store to get updates automatically. Requires Windows 10 2004 (build 19041) or later, or Windows 11, on x64.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="ms-windows-store://pdp/?productid=9N5DZ10L9ZKK">Get it from Microsoft Store</a>
+          <a class="btn btn-secondary" href="https://apps.microsoft.com/detail/9N5DZ10L9ZKK" rel="noopener">Open the web Store page</a>
+        </div>
+        <p class="os-note">If the Store link does not open, use the web Store page. Support: <a href="mailto:omihikaru@hotmail.com">omihikaru@hotmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 OMIHIKARU · Markdo Editor / Markdo 编辑器</span>
+    <a href="https://markdoeditorprivacy.gicp.fun/" rel="noopener">Privacy policy</a>
+    <a href="mailto:omihikaru@hotmail.com">Support</a>
+    <a href="https://apps.microsoft.com/detail/9N5DZ10L9ZKK" rel="noopener">Microsoft Store</a>
+    <a class="spacer lang-link" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+  </div>
+</footer>
+</body>
+</html>
